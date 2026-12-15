@@ -12,9 +12,10 @@
 <title>Email Header &amp; Phishing Analyzer: ¿Qué revelan las cabeceras de un correo sobre quién lo envió realmente?</title>
 <meta name="description" content="Herramienta web de triaje: pegas las cabeceras en bruto de un correo sospechoso y recibes los indicadores del remitente, los resultados de SPF/DKIM/DMARC, la verificación de alineación de dominios y un puntaje de riesgo de 0 a 100 con la explicación de cada punto.">
 <link rel="canonical" href="https://mattheusalfonso.github.io/projetos/email-header-analyzer-es.html">
+<link rel="alternate" hreflang="en" href="https://mattheusalfonso.github.io/projetos/email-header-analyzer-en.html">
 <link rel="alternate" hreflang="pt-BR" href="https://mattheusalfonso.github.io/projetos/email-header-analyzer.html">
 <link rel="alternate" hreflang="es" href="https://mattheusalfonso.github.io/projetos/email-header-analyzer-es.html">
-<link rel="alternate" hreflang="en" href="https://mattheusalfonso.github.io/projetos/email-header-analyzer-en.html">
+<link rel="alternate" hreflang="x-default" href="https://mattheusalfonso.github.io/projetos/email-header-analyzer-en.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mattheusalfonso.github.io/projetos/email-header-analyzer-es.html">
 <meta property="og:title" content="Email Header &amp; Phishing Analyzer: ¿Qué revelan las cabeceras de un correo sobre quién lo envió realmente?">
@@ -83,10 +84,11 @@
       </div>
       <div class="nav__item"><a class="nav__link" href="../es.html#metodo">Método</a></div>
       <div class="nav__item"><a class="nav__link" href="../es.html#sobre">Perfil</a></div>
+      <div class="nav__item"><a class="nav__link" href="../es.html#certificacoes">Experiencia</a></div>
       <div class="nav__item"><a class="nav__link" href="../es.html#ferramentas">Herramientas</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="nav__link nav__lang" href="email-header-analyzer.html" hreflang="pt-BR" lang="pt-BR">PT</a><a class="nav__link nav__lang" href="email-header-analyzer-en.html" hreflang="en" lang="en">EN</a>
+      <a class="nav__link nav__lang" href="email-header-analyzer-en.html" hreflang="en" lang="en">EN</a><a class="nav__link nav__lang" href="email-header-analyzer.html" hreflang="pt-BR" lang="pt-BR">PT</a>
       <a class="btn btn--primary" href="../cv-es.pdf" download="CV-Matheus-Alfonso-ES.pdf">Descargar currículum</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
@@ -122,6 +124,8 @@
           <article class="card proj-block"><h3>Decisiones de parsing</h3><p>Las cabeceras se buscan al inicio de la línea (<code>^From:</code>), para que <code>X-Original-From</code> no se confunda con <code>From</code>. Las cabeceras plegadas se despliegan según la RFC 5322. El texto se analiza en bruto y se escapa solo en la salida.</p></article>
           <article class="card proj-block"><h3>Seguridad de la propia herramienta</h3><p>Procesa texto controlado por el atacante, así que también está endurecida: toda salida se codifica en HTML, la entrada se limita a 64 KB y una Content-Security-Policy estricta bloquea cualquier script.</p></article>
       </div>
+      <h3 class="proj-sub">Resultados</h3>
+      <ul class="stats stats--proj"><li class="stat"><span class="stat__v">5</span><span class="stat__l">indicadores con peso en el puntaje, cada uno explicado</span></li><li class="stat"><span class="stat__v">64 KB</span><span class="stat__l">límite de entrada contra abuso</span></li></ul>
       <h3 class="proj-sub">Destacados</h3>
       <ul class="pills pills--accent"><li>Puntaje 0–100 explicado</li><li>SPF · DKIM · DMARC</li><li>Detección de BEC</li><li>RFC 5322</li><li>Entrada limitada a 64 KB</li></ul>
     </div>
@@ -160,11 +164,11 @@ php -S localhost:8000</code></pre>
         <div class="span-2 footer__col"><h3>Proyectos</h3><ul><li><a href="../projetos/pythreatintel-es.html">PyThreatIntel</a></li><li><a href="../projetos/secure-auth-system-es.html">Secure Authentication System</a></li><li><a href="../projetos/email-header-analyzer-es.html">Email Header &amp; Phishing Analyzer</a></li><li><a href="../projetos/input-validation-security-es.html">Input Validation &amp; XSS Mitigation</a></li></ul></div>
         <div class="span-2 footer__col"><h3>En esta página</h3><ul>
           <li><a href="../es.html#triagem">Triaje</a></li><li><a href="../es.html#metodo">Método</a></li>
-          <li><a href="../es.html#sobre">Perfil</a></li><li><a href="../es.html#ferramentas">Herramientas</a></li></ul></div>
+          <li><a href="../es.html#sobre">Perfil</a></li><li><a href="../es.html#certificacoes">Experiencia</a></li><li><a href="../es.html#ferramentas">Herramientas</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Contacto</h3><ul>
           <li><a href="https://www.linkedin.com/in/mattheusalfonso" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://github.com/MattheusAlfonso" target="_blank" rel="noopener noreferrer">GitHub</a></li>
           <li><a href="https://wa.me/5562920038598?text=Hola%20Matheus,%20vi%20tu%20portafolio%20de%20Ciberseguridad%20y%20me%20gustar%C3%ADa%20conversar." target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="mailto:ederson.alfonso@icloud.com">Correo</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Idioma</h3><ul><li><a href="email-header-analyzer.html" hreflang="pt-BR" lang="pt-BR">Português</a></li><li><a href="email-header-analyzer-es.html" aria-current="true">Español</a></li><li><a href="email-header-analyzer-en.html" hreflang="en" lang="en">English</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Idioma</h3><ul><li><a href="email-header-analyzer-en.html" hreflang="en" lang="en">English</a></li><li><a href="email-header-analyzer.html" hreflang="pt-BR" lang="pt-BR">Português</a></li><li><a href="email-header-analyzer-es.html" aria-current="true">Español</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Matheus Alfonso</span>

@@ -12,9 +12,10 @@
 <title>Input Validation &amp; XSS Mitigation: Why isn’t escaping input enough to stop XSS?</title>
 <meta name="description" content="A small web app that shows the two habits that stop most injection bugs: validate input against an allowlist and encode output for the context where it is displayed.">
 <link rel="canonical" href="https://mattheusalfonso.github.io/projetos/input-validation-security-en.html">
+<link rel="alternate" hreflang="en" href="https://mattheusalfonso.github.io/projetos/input-validation-security-en.html">
 <link rel="alternate" hreflang="pt-BR" href="https://mattheusalfonso.github.io/projetos/input-validation-security.html">
 <link rel="alternate" hreflang="es" href="https://mattheusalfonso.github.io/projetos/input-validation-security-es.html">
-<link rel="alternate" hreflang="en" href="https://mattheusalfonso.github.io/projetos/input-validation-security-en.html">
+<link rel="alternate" hreflang="x-default" href="https://mattheusalfonso.github.io/projetos/input-validation-security-en.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mattheusalfonso.github.io/projetos/input-validation-security-en.html">
 <meta property="og:title" content="Input Validation &amp; XSS Mitigation: Why isn’t escaping input enough to stop XSS?">
@@ -51,11 +52,11 @@
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="../en.html#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Matheus Alfonso</a>
+    <a class="nav__logo" href="../index.html#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Matheus Alfonso</a>
     <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link" href="../en.html#triagem">Triage</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#triagem">Triage</a></div>
       <div class="nav__item">
-        <a class="nav__link" href="../en.html#projetos">Projects <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="nav__link" href="../index.html#projetos">Projects <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu">
           <div class="wrap grid">
             <a class="menu-card span-3" href="../projetos/pythreatintel-en.html">
@@ -81,9 +82,10 @@
           </div>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="../en.html#metodo">Method</a></div>
-      <div class="nav__item"><a class="nav__link" href="../en.html#sobre">About</a></div>
-      <div class="nav__item"><a class="nav__link" href="../en.html#ferramentas">Tools</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#metodo">Method</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#sobre">About</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#certificacoes">Experience</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#ferramentas">Tools</a></div>
     </nav>
     <div class="nav__actions">
       <a class="nav__link nav__lang" href="input-validation-security.html" hreflang="pt-BR" lang="pt-BR">PT</a><a class="nav__link nav__lang" href="input-validation-security-es.html" hreflang="es" lang="es">ES</a>
@@ -98,7 +100,7 @@
 <main id="top">
   <section class="section proj-hero" aria-labelledby="hero-h">
     <div class="wrap">
-      <a class="proj-back" href="../en.html#projetos">← Back to projects</a>
+      <a class="proj-back" href="../index.html#projetos">← Back to projects</a>
       <p class="t-label muted">AppSec · PHP</p>
       <h1 id="hero-h">Input Validation &amp; XSS Mitigation</h1>
       <div class="grid grid--top proj-hero__row">
@@ -122,6 +124,8 @@
           <article class="card proj-block"><h3>Defense layers</h3><p>Allowlist with regex and <code>FILTER_VALIDATE_EMAIL</code>, URLs accepted only with an http/https scheme (<code>javascript:</code> and <code>data:</code> are blocked), a CSRF token checked with <code>hash_equals()</code> and a CSP with no inline scripts as a second layer.</p></article>
           <article class="card proj-block"><h3>What I learned</h3><p>Escaping is not validation: <code>htmlspecialchars()</code> makes data safe for HTML, not safe in general. Allowlists beat blocklists. And CSP stops the attack even if an encoding bug slips through.</p></article>
       </div>
+      <h3 class="proj-sub">Results</h3>
+      <ul class="stats stats--proj"><li class="stat"><span class="stat__v">3</span><span class="stat__l">fields defended by an allowlist</span></li><li class="stat"><span class="stat__v">2</span><span class="stat__l">URL schemes blocked: javascript: and data:</span></li></ul>
       <h3 class="proj-sub">Highlights</h3>
       <ul class="pills pills--accent"><li>OWASP A03 · Injection</li><li>Allowlist</li><li>Output encoding</li><li>CSRF token</li><li>No-inline CSP</li></ul>
     </div>
@@ -135,7 +139,7 @@
 cd 01-input-validation-security
 php -S localhost:8000</code></pre>
       <div class="proj-nav">
-        <a class="proj-back" href="../en.html#projetos">← Back to projects</a>
+        <a class="proj-back" href="../index.html#projetos">← Back to projects</a>
         <a class="proj-next" href="pythreatintel-en.html"><span class="muted">Next project</span><strong>PyThreatIntel <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></strong></a>
       </div>
     </div>
@@ -154,17 +158,17 @@ php -S localhost:8000</code></pre>
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="../en.html#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Matheus Alfonso</a>
+          <a class="nav__logo" href="../index.html#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Matheus Alfonso</a>
           <p class="footer__lede">Cybersecurity, phishing triage and AppSec.</p>
         </div>
         <div class="span-2 footer__col"><h3>Projects</h3><ul><li><a href="../projetos/pythreatintel-en.html">PyThreatIntel</a></li><li><a href="../projetos/secure-auth-system-en.html">Secure Authentication System</a></li><li><a href="../projetos/email-header-analyzer-en.html">Email Header &amp; Phishing Analyzer</a></li><li><a href="../projetos/input-validation-security-en.html">Input Validation &amp; XSS Mitigation</a></li></ul></div>
         <div class="span-2 footer__col"><h3>On this page</h3><ul>
-          <li><a href="../en.html#triagem">Triage</a></li><li><a href="../en.html#metodo">Method</a></li>
-          <li><a href="../en.html#sobre">About</a></li><li><a href="../en.html#ferramentas">Tools</a></li></ul></div>
+          <li><a href="../index.html#triagem">Triage</a></li><li><a href="../index.html#metodo">Method</a></li>
+          <li><a href="../index.html#sobre">About</a></li><li><a href="../index.html#certificacoes">Experience</a></li><li><a href="../index.html#ferramentas">Tools</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Contact</h3><ul>
           <li><a href="https://www.linkedin.com/in/mattheusalfonso" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://github.com/MattheusAlfonso" target="_blank" rel="noopener noreferrer">GitHub</a></li>
           <li><a href="https://wa.me/5562920038598?text=Hi%20Matheus,%20I%20saw%20your%20Cybersecurity%20portfolio%20and%20would%20like%20to%20talk." target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="mailto:ederson.alfonso@icloud.com">E-mail</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Language</h3><ul><li><a href="input-validation-security.html" hreflang="pt-BR" lang="pt-BR">Português</a></li><li><a href="input-validation-security-es.html" hreflang="es" lang="es">Español</a></li><li><a href="input-validation-security-en.html" aria-current="true">English</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Language</h3><ul><li><a href="input-validation-security-en.html" aria-current="true">English</a></li><li><a href="input-validation-security.html" hreflang="pt-BR" lang="pt-BR">Português</a></li><li><a href="input-validation-security-es.html" hreflang="es" lang="es">Español</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Matheus Alfonso</span>

@@ -10,7 +10,17 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { EMAIL, GITHUB, HOME, HTML_LANG, LANGS, LINKEDIN, OG_LOCALE, PROJECTS, UI, WHATSAPP } from './conteudo.mjs';
+import { CERTS, EMAIL, GITHUB, HOME, HTML_LANG, LANGS, LINKEDIN, OG_LOCALE, PROJECTS, UI, WHATSAPP } from './conteudo.mjs';
+
+// English is the root language: index.html. The home URL drops the file name for it.
+const homeUrl = l => (l === 'en' ? '' : HOME[l]);
+
+// Project results with value null are TODOs (data still missing): skipped on the page, listed in the console.
+const todos = [];
+const results = (p, lang) => (p[lang].results || []).filter(([v, label]) => {
+  if (v === null) { if (!todos.includes(`${p.slug} (${lang}): ${label}`)) todos.push(`${p.slug} (${lang}): ${label}`); return false; }
+  return true;
+});
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://mattheusalfonso.github.io/';
@@ -41,7 +51,8 @@ const projectFile = (slug, lang) => (lang === 'pt' ? `projetos/${slug}.html` : `
 // ---------------------------------------------------------------- head
 
 function head({ lang, title, description, url, image, prefix, alternates, page }) {
-  const alt = Object.entries(alternates).map(([l, href]) => `<link rel="alternate" hreflang="${HTML_LANG[l]}" href="${SITE}${href}">`).join('\n');
+  const alt = Object.entries(alternates).map(([l, href]) => `<link rel="alternate" hreflang="${HTML_LANG[l]}" href="${SITE}${href}">`)
+    .concat(`<link rel="alternate" hreflang="x-default" href="${SITE}${alternates.en}">`).join('\n');
   const css = ['system.css', 'ui/cards.css', 'motion/motion.css', 'backgrounds/backgrounds.css', 'layout/layout.css', 'icons/icon.css',
     'ui/base.css', 'ui/window/fragment.css', 'ui/terminal-run/fragment.css', 'diagrams/diagram.css', 'site.css'];
   return `<!doctype html>
@@ -113,6 +124,7 @@ function nav(lang, { prefix, home, langTargets }) {
       </div>
       <div class="nav__item"><a class="nav__link" href="${h('metodo')}">${esc(t.nav.metodo)}</a></div>
       <div class="nav__item"><a class="nav__link" href="${h('sobre')}">${esc(t.nav.sobre)}</a></div>
+      <div class="nav__item"><a class="nav__link" href="${h('certificacoes')}">${esc(t.nav.certs)}</a></div>
       <div class="nav__item"><a class="nav__link" href="${h('ferramentas')}">${esc(t.nav.ferramentas)}</a></div>
     </nav>
     <div class="nav__actions">
@@ -155,7 +167,7 @@ function footer(lang, { prefix, home, langTargets }) {
         <div class="span-2 footer__col"><h3>${esc(t.foot_cols.projetos)}</h3><ul>${projLinks}</ul></div>
         <div class="span-2 footer__col"><h3>${esc(t.foot_cols.pagina)}</h3><ul>
           <li><a href="${h('triagem')}">${esc(t.nav.triagem)}</a></li><li><a href="${h('metodo')}">${esc(t.nav.metodo)}</a></li>
-          <li><a href="${h('sobre')}">${esc(t.nav.sobre)}</a></li><li><a href="${h('ferramentas')}">${esc(t.nav.ferramentas)}</a></li></ul></div>
+          <li><a href="${h('sobre')}">${esc(t.nav.sobre)}</a></li><li><a href="${h('certificacoes')}">${esc(t.nav.certs)}</a></li><li><a href="${h('ferramentas')}">${esc(t.nav.ferramentas)}</a></li></ul></div>
         <div class="span-2 footer__col"><h3>${esc(t.foot_cols.contato)}</h3><ul>
           <li><a href="${LINKEDIN}" ${EXT}>LinkedIn</a></li><li><a href="${GITHUB}" ${EXT}>GitHub</a></li>
           <li><a href="${wa}" ${EXT}>WhatsApp</a></li><li><a href="mailto:${EMAIL}">${esc(t.foot_email)}</a></li></ul></div>
@@ -275,9 +287,15 @@ function jsonPanel() {
   return `<pre class="json" aria-hidden="true" data-m-loop>${lines.map(l => `<span class="jl">${l}</span>`).join('\n')}</pre>`;
 }
 
+function statsList(items, cls) {
+  if (!items.length) return '';
+  return `<ul class="${cls}">${items.map(([v, label]) => `<li class="stat"><span class="stat__v">${esc(v)}</span><span class="stat__l">${esc(label)}</span></li>`).join('')}</ul>`;
+}
+
 function home(lang) {
   const t = UI[lang];
-  const ctx = { prefix: '', home: HOME[lang], langTargets: HOME };
+  const langTargets = Object.fromEntries(LANGS.map(l => [l, l === 'en' ? './' : HOME[l]]));
+  const ctx = { prefix: '', home: HOME[lang], langTargets };
   const cards = PROJECTS.map((p, i) => {
     const c = p[lang];
     const panel = i === 0
@@ -299,11 +317,30 @@ function home(lang) {
             <p>${esc(p)}</p>
             <figure class="mo-pc__visual"><img src="${pimg[i][0]}" alt="${esc(t.met_alts[i])}" width="${pimg[i][1]}" height="${pimg[i][2]}" loading="lazy"></figure>
           </li>`).join('');
+  const exp = `<article class="card exp" aria-labelledby="exp-h">
+        <p class="t-label muted">${esc(t.exp_label)}</p>
+        <div class="exp__head">
+          <div><h3 id="exp-h">${esc(t.exp_role)}</h3><p class="muted">${esc(t.exp_org)} · ${esc(t.exp_place)}</p></div>
+          <p class="exp__dates">${esc(t.exp_dates)}</p>
+        </div>
+        ${statsList(t.exp_stats, 'stats stats--exp')}
+        <p class="muted exp__earlier">${esc(t.exp_earlier)}</p>
+      </article>`;
+  const certs = CERTS.map(c => {
+    const st = esc(t.cert_status[c.status]) + (c.date ? ` · ${esc(c.date)}` : '');
+    const name = c.url ? `<a class="link" href="${esc(c.url)}" ${EXT}>${esc(c.name)}</a>` : esc(c.name);
+    return `
+          <li class="card cert" data-status="${c.status}">
+            <p class="cert__st">${st}</p>
+            <h3 class="cert__name">${name}</h3>
+            <p class="muted">${esc(c.issuer)}</p>
+          </li>`;
+  }).join('');
   const badge = t.badge_rows.map(([k, v]) => `<li><span class="rows__name">${esc(k)}</span><span class="rows__value">${esc(v)}</span></li>`).join('');
   const tools = t.tools.map(([id, name]) => `
           <li class="tool"><span class="ic-tile"><img class="ic ic-40${id === 'php' ? ' ic-wide' : ''}${id === 'claude-code' ? ' ic-land' : ''}${id === 'github' ? ' ic-ink' : ''}" src="assets/icons/${id}.svg" alt="" width="40" height="40"></span><span class="t-label" aria-hidden="true">${esc(name)}</span></li>`).join('');
 
-  let out = head({ lang, title: t.title, description: t.description, url: lang === 'pt' ? '' : HOME[lang], image: `${SITE}og-image.png`, prefix: '', alternates: Object.fromEntries(LANGS.map(l => [l, l === 'pt' ? '' : HOME[l]])) });
+  let out = head({ lang, title: t.title, description: t.description, url: homeUrl(lang), image: `${SITE}og-image.png`, prefix: '', alternates: Object.fromEntries(LANGS.map(l => [l, homeUrl(l)])) });
   out += nav(lang, ctx);
   out += `
 <main id="top">
@@ -379,6 +416,18 @@ function home(lang) {
     </div>
   </section>
 
+  <section class="section" id="certificacoes" aria-labelledby="certificacoes-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 class="span-6" id="certificacoes-h">${esc(t.cert_h2)} <span class="muted">${esc(t.cert_h2b)}</span></h2>
+        <p class="span-5 start-8 lead-p">${esc(t.cert_p)}</p>
+      </div>
+      ${exp}
+      <ol class="certs" aria-label="${esc(t.nav.certs)}">${certs}
+      </ol>
+    </div>
+  </section>
+
   <section class="section" id="prova" data-moment="liquid-type" aria-labelledby="prova-h">
     <div class="wrap">
       <h2 class="mo-lt__type prova__type" id="prova-h">${esc(t.st_h2)}</h2>
@@ -450,6 +499,8 @@ function projectPage(i, lang) {
       <div class="proj-blocks">
           ${blocks}
       </div>
+      ${results(p, lang).length ? `<h3 class="proj-sub">${esc(t.results_h)}</h3>
+      ${statsList(results(p, lang), 'stats stats--proj')}` : ''}
       <h3 class="proj-sub">${esc(t.highlights)}</h3>
       <ul class="pills pills--accent">${pills(c.highlights)}</ul>
     </div>
@@ -488,4 +539,20 @@ for (const lang of LANGS) {
     written.push(path);
   });
 }
+// en.html was the English home before English became the root: keep old links working.
+writeFileSync(join(ROOT, 'en.html'), `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Matheus Alfonso</title>
+<link rel="canonical" href="${SITE}">
+<meta http-equiv="refresh" content="0; url=./">
+</head>
+<body><p><a href="./">mattheusalfonso.github.io</a></p></body>
+</html>
+`, 'utf8');
+written.push('en.html (redirect)');
 console.log(`${written.length} páginas geradas:\n` + written.map(w => '  ' + w).join('\n'));
+if (todos.length) console.log(`\nTODO: ${todos.length} resultado(s) sem número real, fora do site até serem preenchidos:\n` + todos.map(x => '  - ' + x).join('\n'));

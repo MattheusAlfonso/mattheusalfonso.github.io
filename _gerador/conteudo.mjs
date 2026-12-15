@@ -6,10 +6,11 @@ export const LINKEDIN = 'https://www.linkedin.com/in/mattheusalfonso';
 export const EMAIL = 'ederson.alfonso@icloud.com';
 export const WHATSAPP = 'https://wa.me/5562920038598?text=';
 
-export const LANGS = ['pt', 'es', 'en'];
+// English first: it is the root page (index.html) and the default for recruiters abroad.
+export const LANGS = ['en', 'pt', 'es'];
 export const HTML_LANG = { pt: 'pt-BR', es: 'es', en: 'en' };
 export const OG_LOCALE = { pt: 'pt_BR', es: 'es_LA', en: 'en_US' };
-export const HOME = { pt: 'index.html', es: 'es.html', en: 'en.html' };
+export const HOME = { en: 'index.html', pt: 'pt.html', es: 'es.html' };
 
 // As capturas de tela ficam em img/projetos/ (cópias das imagens dos próprios repositórios).
 const IMG = 'img/projetos/';
@@ -20,7 +21,7 @@ export const UI = {
     description: 'Portfólio de Matheus Alfonso: triagem de phishing, segurança de aplicações e quatro ferramentas de defesa com o código aberto no GitHub.',
     skip: 'Pular para o conteúdo',
     menu: 'Menu',
-    nav: { triagem: 'Triagem', projetos: 'Projetos', metodo: 'Método', sobre: 'Sobre', ferramentas: 'Ferramentas' },
+    nav: { triagem: 'Triagem', projetos: 'Projetos', metodo: 'Método', sobre: 'Sobre', certs: 'Experiência', ferramentas: 'Ferramentas' },
     cv: 'Baixar currículo',
     cv_name: 'CV-Matheus-Alfonso-PT.pdf',
     wa_text: 'Ol%C3%A1%20Matheus,%20vi%20seu%20portf%C3%B3lio%20de%20Ciberseguran%C3%A7a%20e%20gostaria%20de%20conversar.',
@@ -83,11 +84,29 @@ export const UI = {
     // sobre
     sob_h2: 'Da triagem na ALEGO ao código seguro',
     sob_p: [
-      'Na Assembleia Legislativa de Goiás trabalhei na camada preventiva: higiene digital, OPSEC, triagem de e-mails suspeitos e resposta a engenharia social.',
+      'Na Assembleia Legislativa de Goiás trabalho na camada preventiva: higiene digital, OPSEC, triagem de e-mails suspeitos e resposta a engenharia social.',
       'Hoje estudo análise de logs num laboratório com **Wazuh** e, em equipe, cuido da segurança de uma plataforma web: modelo STRIDE, revisão de código e pipeline no GitHub Actions.',
       'No desenvolvimento uso o **Claude Code** para revisão de segurança, testes e documentação, entendendo e validando cada mudança.',
     ],
     sob_link: 'Ver o perfil no LinkedIn',
+    // experiência (mesmos dados do cv-pt.pdf)
+    exp_label: 'Experiência',
+    exp_org: 'Assembleia Legislativa de Goiás (ALEGO), Gabinete Parlamentar',
+    exp_role: 'Secretário Executivo, Cibersegurança Preventiva',
+    exp_dates: 'Jul 2026 – atual',
+    exp_place: 'Goiânia, Brasil',
+    exp_stats: [
+      ['60+', 'e-mails suspeitos analisados por mês'],
+      ['73', 'tentativas de phishing confirmadas desde jul 2026'],
+      ['0', 'credenciais comprometidas'],
+      ['10', 'servidores orientados sobre phishing e senhas'],
+    ],
+    exp_earlier: 'Antes (2017–2026): Auxiliar Administrativo no DETRAN-GO, na ALEGO e no TJGO, com registros sigilosos sob a LGPD.',
+    // certificações
+    cert_h2: 'Experiência e certificações.',
+    cert_h2b: 'O que faço hoje e o que vem.',
+    cert_p: 'Certificações na ordem do plano: fundamentos de SOC, redes e Security+, depois segurança em nuvem. Cada uma vira um projeto aqui.',
+    cert_status: { progress: 'Em andamento', planned: 'Planejada', done: 'Concluída' },
     badge_role: 'Cibersegurança · AppSec · SOC',
     badge_rows: [
       ['Local', 'Goiânia, remoto ou relocação'],
@@ -121,6 +140,7 @@ export const UI = {
     back: 'Voltar aos projetos',
     inside_h2: 'Do problema à solução',
     highlights: 'Destaques',
+    results_h: 'Resultados',
     screens_h2: 'O projeto funcionando',
     run_h2: 'Como rodar',
     next: 'Próximo projeto',
@@ -133,7 +153,7 @@ export const UI = {
     description: 'Portafolio de Matheus Alfonso: triaje de phishing, seguridad de aplicaciones y cuatro herramientas de defensa con el código abierto en GitHub.',
     skip: 'Saltar al contenido',
     menu: 'Menú',
-    nav: { triagem: 'Triaje', projetos: 'Proyectos', metodo: 'Método', sobre: 'Perfil', ferramentas: 'Herramientas' },
+    nav: { triagem: 'Triaje', projetos: 'Proyectos', metodo: 'Método', sobre: 'Perfil', certs: 'Experiencia', ferramentas: 'Herramientas' },
     cv: 'Descargar currículum',
     cv_name: 'CV-Matheus-Alfonso-ES.pdf',
     wa_text: 'Hola%20Matheus,%20vi%20tu%20portafolio%20de%20Ciberseguridad%20y%20me%20gustar%C3%ADa%20conversar.',
@@ -190,11 +210,29 @@ export const UI = {
     met_alts: ['Salida de PyThreatIntel para un correo de phishing, con SPF y DMARC fallidos', 'Salida de PyThreatIntel para un correo legítimo, con riesgo bajo', 'Informe JSON completo de PyThreatIntel'],
     sob_h2: 'Del triaje en ALEGO al código seguro',
     sob_p: [
-      'En la Asamblea Legislativa de Goiás trabajé en la capa preventiva: higiene digital, OPSEC, triaje de correos sospechosos y respuesta a ingeniería social.',
+      'En la Asamblea Legislativa de Goiás trabajo en la capa preventiva: higiene digital, OPSEC, triaje de correos sospechosos y respuesta a ingeniería social.',
       'Hoy estudio análisis de logs en un laboratorio con **Wazuh** y, en equipo, me encargo de la seguridad de una plataforma web: modelo STRIDE, revisión de código y pipeline en GitHub Actions.',
       'En el desarrollo uso **Claude Code** para revisión de seguridad, pruebas y documentación, entendiendo y validando cada cambio.',
     ],
     sob_link: 'Ver el perfil en LinkedIn',
+    // experiencia (mismos datos del cv-es.pdf)
+    exp_label: 'Experiencia',
+    exp_org: 'Asamblea Legislativa de Goiás (ALEGO), Despacho Parlamentario',
+    exp_role: 'Secretario Ejecutivo, Ciberseguridad Preventiva',
+    exp_dates: 'Jul 2026 – actual',
+    exp_place: 'Goiânia, Brasil',
+    exp_stats: [
+      ['60+', 'correos sospechosos revisados por mes'],
+      ['73', 'intentos de phishing confirmados desde jul 2026'],
+      ['0', 'credenciales comprometidas'],
+      ['10', 'funcionarios orientados sobre phishing y contraseñas'],
+    ],
+    exp_earlier: 'Antes (2017–2026): Asistente Administrativo en DETRAN-GO, ALEGO y TJGO, con registros confidenciales bajo la LGPD.',
+    // certificaciones
+    cert_h2: 'Experiencia y certificaciones.',
+    cert_h2b: 'Lo que hago hoy y lo que viene.',
+    cert_p: 'Certificaciones en el orden del plan: fundamentos de SOC, redes y Security+, luego seguridad en la nube. Cada una se vuelve un proyecto aquí.',
+    cert_status: { progress: 'En curso', planned: 'Planificada', done: 'Completada' },
     badge_role: 'Ciberseguridad · AppSec · SOC',
     badge_rows: [
       ['Ubicación', 'Goiânia, Brasil, remoto o reubicación'],
@@ -224,6 +262,7 @@ export const UI = {
     back: 'Volver a los proyectos',
     inside_h2: 'Del problema a la solución',
     highlights: 'Destacados',
+    results_h: 'Resultados',
     screens_h2: 'El proyecto en funcionamiento',
     run_h2: 'Cómo ejecutarlo',
     next: 'Siguiente proyecto',
@@ -236,7 +275,7 @@ export const UI = {
     description: 'Portfolio of Matheus Alfonso: phishing triage, application security and four defensive tools with open source code on GitHub.',
     skip: 'Skip to content',
     menu: 'Menu',
-    nav: { triagem: 'Triage', projetos: 'Projects', metodo: 'Method', sobre: 'About', ferramentas: 'Tools' },
+    nav: { triagem: 'Triage', projetos: 'Projects', metodo: 'Method', sobre: 'About', certs: 'Experience', ferramentas: 'Tools' },
     cv: 'Download resume',
     cv_name: 'CV-Matheus-Alfonso-EN.pdf',
     wa_text: 'Hi%20Matheus,%20I%20saw%20your%20Cybersecurity%20portfolio%20and%20would%20like%20to%20talk.',
@@ -293,11 +332,29 @@ export const UI = {
     met_alts: ['PyThreatIntel output for a phishing e-mail, failing SPF and DMARC', 'PyThreatIntel output for a legitimate e-mail, low risk', 'Full PyThreatIntel JSON report'],
     sob_h2: 'From triage at ALEGO to secure code',
     sob_p: [
-      'At the Legislative Assembly of Goiás I worked on the preventive layer: digital hygiene, OPSEC, triage of suspicious e-mail and response to social engineering.',
+      'At the Legislative Assembly of Goiás I work on the preventive layer: digital hygiene, OPSEC, triage of suspicious e-mail and response to social engineering.',
       'Today I study log analysis in a **Wazuh** lab and, on a team project, I own the security of a web platform: STRIDE threat model, code review and a GitHub Actions pipeline.',
       'In development I use **Claude Code** for security review, tests and documentation, understanding and validating every change.',
     ],
     sob_link: 'See the LinkedIn profile',
+    // experience (same data as cv-en.pdf)
+    exp_label: 'Experience',
+    exp_org: 'Legislative Assembly of Goiás (ALEGO), Parliamentary Office',
+    exp_role: 'Executive Secretary, Preventive Cybersecurity',
+    exp_dates: 'Jul 2026 – present',
+    exp_place: 'Goiânia, Brazil',
+    exp_stats: [
+      ['60+', 'suspicious e-mails reviewed per month'],
+      ['73', 'phishing attempts confirmed since Jul 2026'],
+      ['0', 'credentials compromised'],
+      ['10', 'staff trained on phishing and password hygiene'],
+    ],
+    exp_earlier: 'Earlier (2017–2026): Administrative Assistant at DETRAN-GO, ALEGO and the State Court of Justice (TJGO), handling confidential records under LGPD.',
+    // certifications
+    cert_h2: 'Experience and certifications.',
+    cert_h2b: 'What I do today and what comes next.',
+    cert_p: 'Certifications in the order of the plan: SOC fundamentals, networking and Security+, then cloud security. Each one becomes a project here.',
+    cert_status: { progress: 'In progress', planned: 'Planned', done: 'Completed' },
     badge_role: 'Cybersecurity · AppSec · SOC',
     badge_rows: [
       ['Location', 'Goiânia, Brazil, remote or relocation'],
@@ -327,6 +384,7 @@ export const UI = {
     back: 'Back to projects',
     inside_h2: 'From problem to solution',
     highlights: 'Highlights',
+    results_h: 'Results',
     screens_h2: 'The project in action',
     run_h2: 'How to run it',
     next: 'Next project',
@@ -334,6 +392,16 @@ export const UI = {
     copy: 'Copy',
   },
 };
+
+// Certificações, na ordem do plano. status: 'progress' | 'planned' | 'done'.
+// Ao concluir uma: troque para 'done' e preencha `date` (ex.: '2027-03') e `url` (link de verificação/Credly).
+export const CERTS = [
+  { name: 'Google Cybersecurity Professional Certificate', issuer: 'Google · Coursera', status: 'progress', date: null, url: null },
+  { name: 'Junior Cybersecurity Analyst Career Path', issuer: 'Cisco Networking Academy', status: 'progress', date: null, url: null },
+  { name: 'CCST Cybersecurity', issuer: 'Cisco', status: 'planned', date: null, url: null },
+  { name: 'Security+ (SY0-701)', issuer: 'CompTIA', status: 'planned', date: null, url: null },
+  { name: 'Google Cloud Cybersecurity Certificate', issuer: 'Google Cloud · Coursera', status: 'planned', date: null, url: null },
+];
 
 // A ordem desta lista é a ordem no site.
 export const PROJECTS = [
@@ -364,6 +432,11 @@ export const PROJECTS = [
         ['Limitações conhecidas', 'Remetentes de e-mail em massa (Mailchimp, SendGrid) geram falso positivo de Return-Path. Só o IP de origem é consultado no VirusTotal; URLs e hashes ainda não. Suporte a IPv6 está no roadmap.'],
       ],
       highlights: ['Score de risco 0–100', 'SPF · DKIM · DMARC', 'IoCs: URLs + SHA256', 'Saída JSON para SIEM', 'Anti-spoofing de nome de exibição'],
+      results: [
+        ['95/100', 'score do e-mail de phishing de exemplo'],
+        ['0/100', 'score do e-mail legítimo de exemplo'],
+        [null, 'TODO(Matheus): quantos .eml reais/de amostra foram testados'],
+      ],
     },
     es: {
       card_title: 'Clasifica correos .eml por riesgo',
@@ -377,6 +450,11 @@ export const PROJECTS = [
         ['Limitaciones conocidas', 'Los remitentes de correo masivo (Mailchimp, SendGrid) generan falsos positivos de Return-Path. Solo la IP de origen se consulta en VirusTotal; las URLs y los hashes todavía no. El soporte para IPv6 está en el roadmap.'],
       ],
       highlights: ['Puntaje de riesgo 0–100', 'SPF · DKIM · DMARC', 'IoCs: URLs + SHA256', 'Salida JSON para SIEM', 'Anti-spoofing del nombre visible'],
+      results: [
+        ['95/100', 'puntaje del correo de phishing de ejemplo'],
+        ['0/100', 'puntaje del correo legítimo de ejemplo'],
+        [null, 'TODO(Matheus): cuántos .eml fueron probados'],
+      ],
     },
     en: {
       card_title: 'Scores .eml files by risk',
@@ -390,6 +468,11 @@ export const PROJECTS = [
         ['Known limitations', 'Bulk-mail senders (Mailchimp, SendGrid) cause Return-Path false positives. Only the origin IP is checked on VirusTotal; URLs and hashes are not yet. IPv6 support is on the roadmap.'],
       ],
       highlights: ['Risk score 0–100', 'SPF · DKIM · DMARC', 'IoCs: URLs + SHA256', 'JSON output for SIEM', 'Display-name anti-spoofing'],
+      results: [
+        ['95/100', 'score on the sample phishing e-mail'],
+        ['0/100', 'score on the sample legitimate e-mail'],
+        [null, 'TODO(Matheus): how many .eml files were tested'],
+      ],
     },
   },
   {
@@ -415,6 +498,11 @@ export const PROJECTS = [
         ['Testes de defesa', 'Abrir `/dashboard.php` sem login redireciona. 5 senhas erradas bloqueiam por 15 minutos, mesmo apagando os cookies. Logout por GET retorna 405 e login sem token CSRF retorna 403.'],
       ],
       highlights: ['bcrypt custo 12', '5 tentativas → 15 min', 'Defesa contra Session Fixation', 'OWASP A01 · A07', 'CSRF em login e logout'],
+      results: [
+        ['4/4', 'ataques testados barrados: acesso sem login, força bruta, logout por GET, login sem CSRF'],
+        ['15 min', 'de bloqueio após 5 senhas erradas, mesmo apagando os cookies'],
+        [null, 'TODO(Matheus): número de testes automatizados, se houver'],
+      ],
     },
     es: {
       card_title: 'Frena la fuerza bruta y el secuestro de sesión',
@@ -428,6 +516,11 @@ export const PROJECTS = [
         ['Pruebas de defensa', 'Abrir `/dashboard.php` sin login redirige. 5 contraseñas erróneas bloquean durante 15 minutos, incluso borrando las cookies. Logout por GET devuelve 405 y login sin token CSRF devuelve 403.'],
       ],
       highlights: ['bcrypt costo 12', '5 intentos → 15 min', 'Defensa contra Session Fixation', 'OWASP A01 · A07', 'CSRF en login y logout'],
+      results: [
+        ['4/4', 'ataques probados bloqueados: acceso sin login, fuerza bruta, logout por GET, login sin CSRF'],
+        ['15 min', 'de bloqueo tras 5 contraseñas erróneas, incluso borrando las cookies'],
+        [null, 'TODO(Matheus): número de pruebas automatizadas, si las hay'],
+      ],
     },
     en: {
       card_title: 'Stops brute force and session hijacking',
@@ -441,6 +534,11 @@ export const PROJECTS = [
         ['Defense tests', 'Opening `/dashboard.php` without logging in redirects. 5 wrong passwords lock you out for 15 minutes, even after deleting cookies. Logout via GET returns 405 and login without a CSRF token returns 403.'],
       ],
       highlights: ['bcrypt cost 12', '5 attempts → 15 min', 'Session Fixation defense', 'OWASP A01 · A07', 'CSRF on login and logout'],
+      results: [
+        ['4/4', 'tested attacks blocked: no-login access, brute force, GET logout, login without CSRF'],
+        ['15 min', 'lockout after 5 wrong passwords, even with cookies deleted'],
+        [null, 'TODO(Matheus): number of automated tests, if any'],
+      ],
     },
   },
   {
@@ -466,6 +564,11 @@ export const PROJECTS = [
         ['Segurança da própria ferramenta', 'Ela processa texto controlado pelo atacante, então também é endurecida: toda saída é codificada em HTML, a entrada é limitada a 64 KB e uma Content-Security-Policy estrita bloqueia qualquer script.'],
       ],
       highlights: ['Score 0–100 explicado', 'SPF · DKIM · DMARC', 'Detecção de BEC', 'RFC 5322', 'Entrada limitada a 64 KB'],
+      results: [
+        ['5', 'indicadores com peso no score, cada um explicado'],
+        ['64 KB', 'limite de entrada contra abuso'],
+        [null, 'TODO(Matheus): quantos cabeçalhos reais foram analisados'],
+      ],
     },
     es: {
       card_title: 'Explica el riesgo de cada cabecera',
@@ -479,6 +582,11 @@ export const PROJECTS = [
         ['Seguridad de la propia herramienta', 'Procesa texto controlado por el atacante, así que también está endurecida: toda salida se codifica en HTML, la entrada se limita a 64 KB y una Content-Security-Policy estricta bloquea cualquier script.'],
       ],
       highlights: ['Puntaje 0–100 explicado', 'SPF · DKIM · DMARC', 'Detección de BEC', 'RFC 5322', 'Entrada limitada a 64 KB'],
+      results: [
+        ['5', 'indicadores con peso en el puntaje, cada uno explicado'],
+        ['64 KB', 'límite de entrada contra abuso'],
+        [null, 'TODO(Matheus): cuántas cabeceras reales fueron analizadas'],
+      ],
     },
     en: {
       card_title: 'Explains the risk in every header',
@@ -492,6 +600,11 @@ export const PROJECTS = [
         ['Security of the tool itself', 'It processes attacker-controlled text, so it is hardened too: every output is HTML-encoded, input is capped at 64 KB and a strict Content-Security-Policy blocks any script.'],
       ],
       highlights: ['Explainable 0–100 score', 'SPF · DKIM · DMARC', 'BEC detection', 'RFC 5322', 'Input capped at 64 KB'],
+      results: [
+        ['5', 'weighted indicators in the score, each one explained'],
+        ['64 KB', 'input cap against abuse'],
+        [null, 'TODO(Matheus): how many real headers were analysed'],
+      ],
     },
   },
   {
@@ -517,6 +630,11 @@ export const PROJECTS = [
         ['O que aprendi', 'Escapar não é validar: `htmlspecialchars()` deixa o dado seguro para HTML, não seguro em geral. Allowlists são mais fortes que blocklists. E a CSP segura o ataque mesmo se um bug de codificação passar.'],
       ],
       highlights: ['OWASP A03 · Injection', 'Allowlist', 'Output encoding', 'Token CSRF', 'CSP sem inline'],
+      results: [
+        ['3', 'campos defendidos por allowlist'],
+        ['2', 'esquemas de URL bloqueados: javascript: e data:'],
+        [null, 'TODO(Matheus): quantos payloads de XSS foram testados'],
+      ],
     },
     es: {
       card_title: 'Frena XSS con allowlist y CSP',
@@ -530,6 +648,11 @@ export const PROJECTS = [
         ['Lo que aprendí', 'Escapar no es validar: `htmlspecialchars()` hace que el dato sea seguro para HTML, no seguro en general. Las allowlists son más fuertes que las blocklists. Y la CSP frena el ataque incluso si se escapa un error de codificación.'],
       ],
       highlights: ['OWASP A03 · Injection', 'Allowlist', 'Output encoding', 'Token CSRF', 'CSP sin inline'],
+      results: [
+        ['3', 'campos defendidos por allowlist'],
+        ['2', 'esquemas de URL bloqueados: javascript: y data:'],
+        [null, 'TODO(Matheus): cuántos payloads de XSS fueron probados'],
+      ],
     },
     en: {
       card_title: 'Blocks XSS with an allowlist and CSP',
@@ -543,6 +666,11 @@ export const PROJECTS = [
         ['What I learned', 'Escaping is not validation: `htmlspecialchars()` makes data safe for HTML, not safe in general. Allowlists beat blocklists. And CSP stops the attack even if an encoding bug slips through.'],
       ],
       highlights: ['OWASP A03 · Injection', 'Allowlist', 'Output encoding', 'CSRF token', 'No-inline CSP'],
+      results: [
+        ['3', 'fields defended by an allowlist'],
+        ['2', 'URL schemes blocked: javascript: and data:'],
+        [null, 'TODO(Matheus): how many XSS payloads were tested'],
+      ],
     },
   },
 ];
