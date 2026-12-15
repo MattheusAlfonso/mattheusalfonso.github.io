@@ -15,12 +15,8 @@ import { CERTS, EMAIL, GITHUB, HOME, HTML_LANG, LANGS, LINKEDIN, OG_LOCALE, PROJ
 // English is the root language: index.html. The home URL drops the file name for it.
 const homeUrl = l => (l === 'en' ? '' : HOME[l]);
 
-// Project results with value null are TODOs (data still missing): skipped on the page, listed in the console.
-const todos = [];
-const results = (p, lang) => (p[lang].results || []).filter(([v, label]) => {
-  if (v === null) { if (!todos.includes(`${p.slug} (${lang}): ${label}`)) todos.push(`${p.slug} (${lang}): ${label}`); return false; }
-  return true;
-});
+// Project results: only facts documented in each project's repository. No invented metrics.
+const results = (p, lang) => p[lang].results || [];
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://mattheusalfonso.github.io/';
@@ -323,8 +319,11 @@ function home(lang) {
           <div><h3 id="exp-h">${esc(t.exp_role)}</h3><p class="muted">${esc(t.exp_org)} · ${esc(t.exp_place)}</p></div>
           <p class="exp__dates">${esc(t.exp_dates)}</p>
         </div>
-        ${statsList(t.exp_stats, 'stats stats--exp')}
-        <p class="muted exp__earlier">${esc(t.exp_earlier)}</p>
+        <ul class="exp__points">${t.exp_points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        <div class="exp__earlier">
+          <p class="t-label muted">${esc(t.exp_earlier_h)}</p>
+          <ul>${t.exp_earlier.map(([role, org, dates]) => `<li><span>${esc(role)} · <span class="muted">${esc(org)}</span></span><span class="exp__d">${esc(dates)}</span></li>`).join('')}</ul>
+        </div>
       </article>`;
   const certs = CERTS.map(c => {
     const st = esc(t.cert_status[c.status]) + (c.date ? ` · ${esc(c.date)}` : '');
@@ -555,4 +554,4 @@ writeFileSync(join(ROOT, 'en.html'), `<!doctype html>
 `, 'utf8');
 written.push('en.html (redirect)');
 console.log(`${written.length} páginas geradas:\n` + written.map(w => '  ' + w).join('\n'));
-if (todos.length) console.log(`\nTODO: ${todos.length} resultado(s) sem número real, fora do site até serem preenchidos:\n` + todos.map(x => '  - ' + x).join('\n'));
+

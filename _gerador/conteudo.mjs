@@ -89,19 +89,22 @@ export const UI = {
       'No desenvolvimento uso o **Claude Code** para revisão de segurança, testes e documentação, entendendo e validando cada mudança.',
     ],
     sob_link: 'Ver o perfil no LinkedIn',
-    // experiência (mesmos dados do cv-pt.pdf)
+    // experiência (mesmos cargos e datas do LinkedIn; sem métricas: não há números registrados)
     exp_label: 'Experiência',
     exp_org: 'Assembleia Legislativa de Goiás (ALEGO), Gabinete Parlamentar',
-    exp_role: 'Secretário Executivo, Cibersegurança Preventiva',
+    exp_role: 'Cibersegurança Preventiva',
     exp_dates: 'Jul 2026 – atual',
     exp_place: 'Goiânia, Brasil',
-    exp_stats: [
-      ['60+', 'e-mails suspeitos analisados por mês'],
-      ['73', 'tentativas de phishing confirmadas desde jul 2026'],
-      ['0', 'credenciais comprometidas'],
-      ['10', 'servidores orientados sobre phishing e senhas'],
+    exp_points: [
+      'Triagem de ameaças por e-mail numa equipe de segurança de duas pessoas: domínio do remetente, cabeçalhos e links.',
+      'Orientação da equipe do gabinete sobre phishing, higiene de senhas e uso seguro dos sistemas.',
     ],
-    exp_earlier: 'Antes (2017–2026): Auxiliar Administrativo no DETRAN-GO, na ALEGO e no TJGO, com registros sigilosos sob a LGPD.',
+    exp_earlier_h: 'Antes',
+    exp_earlier: [
+      ['Assistente Administrativo', 'DETRAN-GO', 'Mai 2024 – Jun 2026'],
+      ['Assistente Administrativo', 'ALEGO', 'Jun 2023 – Jul 2024'],
+      ['Assistente Administrativo', 'TJGO, meio período', 'Out 2017 – Set 2019'],
+    ],
     // certificações
     cert_h2: 'Experiência e certificações.',
     cert_h2b: 'O que faço hoje e o que vem.',
@@ -215,19 +218,22 @@ export const UI = {
       'En el desarrollo uso **Claude Code** para revisión de seguridad, pruebas y documentación, entendiendo y validando cada cambio.',
     ],
     sob_link: 'Ver el perfil en LinkedIn',
-    // experiencia (mismos datos del cv-es.pdf)
+    // experiencia (mismos cargos y fechas del LinkedIn)
     exp_label: 'Experiencia',
     exp_org: 'Asamblea Legislativa de Goiás (ALEGO), Despacho Parlamentario',
-    exp_role: 'Secretario Ejecutivo, Ciberseguridad Preventiva',
+    exp_role: 'Ciberseguridad Preventiva',
     exp_dates: 'Jul 2026 – actual',
     exp_place: 'Goiânia, Brasil',
-    exp_stats: [
-      ['60+', 'correos sospechosos revisados por mes'],
-      ['73', 'intentos de phishing confirmados desde jul 2026'],
-      ['0', 'credenciales comprometidas'],
-      ['10', 'funcionarios orientados sobre phishing y contraseñas'],
+    exp_points: [
+      'Triaje de amenazas por correo en un equipo de seguridad de dos personas: dominio del remitente, cabeceras y enlaces.',
+      'Orientación del equipo del despacho sobre phishing, higiene de contraseñas y uso seguro de los sistemas.',
     ],
-    exp_earlier: 'Antes (2017–2026): Asistente Administrativo en DETRAN-GO, ALEGO y TJGO, con registros confidenciales bajo la LGPD.',
+    exp_earlier_h: 'Antes',
+    exp_earlier: [
+      ['Asistente Administrativo', 'DETRAN-GO', 'May 2024 – Jun 2026'],
+      ['Asistente Administrativo', 'ALEGO', 'Jun 2023 – Jul 2024'],
+      ['Asistente Administrativo', 'TJGO, medio tiempo', 'Oct 2017 – Sep 2019'],
+    ],
     // certificaciones
     cert_h2: 'Experiencia y certificaciones.',
     cert_h2b: 'Lo que hago hoy y lo que viene.',
@@ -337,19 +343,22 @@ export const UI = {
       'In development I use **Claude Code** for security review, tests and documentation, understanding and validating every change.',
     ],
     sob_link: 'See the LinkedIn profile',
-    // experience (same data as cv-en.pdf)
+    // experience (same titles and dates as LinkedIn)
     exp_label: 'Experience',
     exp_org: 'Legislative Assembly of Goiás (ALEGO), Parliamentary Office',
-    exp_role: 'Executive Secretary, Preventive Cybersecurity',
+    exp_role: 'Preventive Cybersecurity',
     exp_dates: 'Jul 2026 – present',
     exp_place: 'Goiânia, Brazil',
-    exp_stats: [
-      ['60+', 'suspicious e-mails reviewed per month'],
-      ['73', 'phishing attempts confirmed since Jul 2026'],
-      ['0', 'credentials compromised'],
-      ['10', 'staff trained on phishing and password hygiene'],
+    exp_points: [
+      'E-mail threat triage in a two-person security team: sender domains, headers and embedded links.',
+      'Security awareness guidance for the office staff on phishing, password hygiene and safe use of internal systems.',
     ],
-    exp_earlier: 'Earlier (2017–2026): Administrative Assistant at DETRAN-GO, ALEGO and the State Court of Justice (TJGO), handling confidential records under LGPD.',
+    exp_earlier_h: 'Earlier',
+    exp_earlier: [
+      ['Administrative Assistant', 'DETRAN-GO', 'May 2024 – Jun 2026'],
+      ['Administrative Assistant', 'ALEGO', 'Jun 2023 – Jul 2024'],
+      ['Administrative Assistant', 'State Court of Justice (TJGO), part-time', 'Oct 2017 – Sep 2019'],
+    ],
     // certifications
     cert_h2: 'Experience and certifications.',
     cert_h2b: 'What I do today and what comes next.',
@@ -435,7 +444,6 @@ export const PROJECTS = [
       results: [
         ['95/100', 'score do e-mail de phishing de exemplo'],
         ['0/100', 'score do e-mail legítimo de exemplo'],
-        [null, 'TODO(Matheus): quantos .eml reais/de amostra foram testados'],
       ],
     },
     es: {
@@ -453,7 +461,6 @@ export const PROJECTS = [
       results: [
         ['95/100', 'puntaje del correo de phishing de ejemplo'],
         ['0/100', 'puntaje del correo legítimo de ejemplo'],
-        [null, 'TODO(Matheus): cuántos .eml fueron probados'],
       ],
     },
     en: {
@@ -471,7 +478,6 @@ export const PROJECTS = [
       results: [
         ['95/100', 'score on the sample phishing e-mail'],
         ['0/100', 'score on the sample legitimate e-mail'],
-        [null, 'TODO(Matheus): how many .eml files were tested'],
       ],
     },
   },
@@ -501,7 +507,6 @@ export const PROJECTS = [
       results: [
         ['4/4', 'ataques testados barrados: acesso sem login, força bruta, logout por GET, login sem CSRF'],
         ['15 min', 'de bloqueio após 5 senhas erradas, mesmo apagando os cookies'],
-        [null, 'TODO(Matheus): número de testes automatizados, se houver'],
       ],
     },
     es: {
@@ -519,7 +524,6 @@ export const PROJECTS = [
       results: [
         ['4/4', 'ataques probados bloqueados: acceso sin login, fuerza bruta, logout por GET, login sin CSRF'],
         ['15 min', 'de bloqueo tras 5 contraseñas erróneas, incluso borrando las cookies'],
-        [null, 'TODO(Matheus): número de pruebas automatizadas, si las hay'],
       ],
     },
     en: {
@@ -537,7 +541,6 @@ export const PROJECTS = [
       results: [
         ['4/4', 'tested attacks blocked: no-login access, brute force, GET logout, login without CSRF'],
         ['15 min', 'lockout after 5 wrong passwords, even with cookies deleted'],
-        [null, 'TODO(Matheus): number of automated tests, if any'],
       ],
     },
   },
@@ -567,7 +570,6 @@ export const PROJECTS = [
       results: [
         ['5', 'indicadores com peso no score, cada um explicado'],
         ['64 KB', 'limite de entrada contra abuso'],
-        [null, 'TODO(Matheus): quantos cabeçalhos reais foram analisados'],
       ],
     },
     es: {
@@ -585,7 +587,6 @@ export const PROJECTS = [
       results: [
         ['5', 'indicadores con peso en el puntaje, cada uno explicado'],
         ['64 KB', 'límite de entrada contra abuso'],
-        [null, 'TODO(Matheus): cuántas cabeceras reales fueron analizadas'],
       ],
     },
     en: {
@@ -603,7 +604,6 @@ export const PROJECTS = [
       results: [
         ['5', 'weighted indicators in the score, each one explained'],
         ['64 KB', 'input cap against abuse'],
-        [null, 'TODO(Matheus): how many real headers were analysed'],
       ],
     },
   },
@@ -633,7 +633,6 @@ export const PROJECTS = [
       results: [
         ['3', 'campos defendidos por allowlist'],
         ['2', 'esquemas de URL bloqueados: javascript: e data:'],
-        [null, 'TODO(Matheus): quantos payloads de XSS foram testados'],
       ],
     },
     es: {
@@ -651,7 +650,6 @@ export const PROJECTS = [
       results: [
         ['3', 'campos defendidos por allowlist'],
         ['2', 'esquemas de URL bloqueados: javascript: y data:'],
-        [null, 'TODO(Matheus): cuántos payloads de XSS fueron probados'],
       ],
     },
     en: {
@@ -669,7 +667,6 @@ export const PROJECTS = [
       results: [
         ['3', 'fields defended by an allowlist'],
         ['2', 'URL schemes blocked: javascript: and data:'],
-        [null, 'TODO(Matheus): how many XSS payloads were tested'],
       ],
     },
   },
