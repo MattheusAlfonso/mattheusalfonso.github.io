@@ -320,9 +320,10 @@ function home(lang) {
           <p class="exp__dates">${esc(t.exp_dates)}</p>
         </div>
         <ul class="exp__points">${t.exp_points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        <div class="exp__pilot"><p class="t-label muted">${esc(t.exp_stats_h)}</p>${statsList(t.exp_stats, 'stats stats--exp')}</div>
         <div class="exp__earlier">
           <p class="t-label muted">${esc(t.exp_earlier_h)}</p>
-          <ul>${t.exp_earlier.map(([role, org, dates]) => `<li><span>${esc(role)} · <span class="muted">${esc(org)}</span></span><span class="exp__d">${esc(dates)}</span></li>`).join('')}</ul>
+          <ul>${t.exp_earlier.map(([role, org, dates]) => `<li>${esc(role)} · ${esc(org)} <span class="exp__d">${esc(dates)}</span></li>`).join('')}</ul>
         </div>
       </article>`;
   const certs = CERTS.map(c => {

@@ -89,15 +89,21 @@ export const UI = {
       'No desenvolvimento uso o **Claude Code** para revisão de segurança, testes e documentação, entendendo e validando cada mudança.',
     ],
     sob_link: 'Ver o perfil no LinkedIn',
-    // experiência (mesmos cargos e datas do LinkedIn; sem métricas: não há números registrados)
+    // experiência (cargos e datas do LinkedIn; números = piloto do PyThreatIntel no gabinete, os mesmos do CV)
     exp_label: 'Experiência',
-    exp_org: 'Assembleia Legislativa de Goiás (ALEGO), Gabinete Parlamentar',
+    exp_org: 'Assembleia Legislativa de Goiás (ALEGO), gabinete de deputado estadual',
     exp_role: 'Cibersegurança Preventiva',
     exp_dates: 'Jul 2026 – atual',
     exp_place: 'Goiânia, Brasil',
     exp_points: [
-      'Triagem de ameaças por e-mail numa equipe de segurança de duas pessoas: domínio do remetente, cabeçalhos e links.',
-      'Orientação da equipe do gabinete sobre phishing, higiene de senhas e uso seguro dos sistemas.',
+      'Triagem de ameaças por e-mail numa equipe de segurança de duas pessoas, sem a infraestrutura de segurança da Casa: domínio do remetente, cabeçalhos e links.',
+      'Treinamentos de “higiene digital” para os cerca de 10 servidores do gabinete: phishing, spoofing e ataques por USB/HID, com demonstração ao vivo num Digispark.',
+    ],
+    exp_stats_h: 'Piloto do PyThreatIntel no gabinete',
+    exp_stats: [
+      ['60+', 'e-mails suspeitos analisados por mês'],
+      ['73', 'tentativas de phishing confirmadas'],
+      ['0', 'credenciais comprometidas'],
     ],
     exp_earlier_h: 'Antes',
     exp_earlier: [
@@ -107,7 +113,7 @@ export const UI = {
     ],
     // certificações
     cert_h2: 'Experiência e certificações.',
-    cert_h2b: 'O que faço hoje e o que vem.',
+    cert_h2b: 'Hoje e o que vem.',
     cert_p: 'Certificações na ordem do plano: fundamentos de SOC, redes e Security+, depois segurança em nuvem. Cada uma vira um projeto aqui.',
     cert_status: { progress: 'Em andamento', planned: 'Planejada', done: 'Concluída' },
     badge_role: 'Cibersegurança · AppSec · SOC',
@@ -220,13 +226,19 @@ export const UI = {
     sob_link: 'Ver el perfil en LinkedIn',
     // experiencia (mismos cargos y fechas del LinkedIn)
     exp_label: 'Experiencia',
-    exp_org: 'Asamblea Legislativa de Goiás (ALEGO), Despacho Parlamentario',
+    exp_org: 'Asamblea Legislativa de Goiás (ALEGO), despacho de diputado estatal',
     exp_role: 'Ciberseguridad Preventiva',
     exp_dates: 'Jul 2026 – actual',
     exp_place: 'Goiânia, Brasil',
     exp_points: [
-      'Triaje de amenazas por correo en un equipo de seguridad de dos personas: dominio del remitente, cabeceras y enlaces.',
-      'Orientación del equipo del despacho sobre phishing, higiene de contraseñas y uso seguro de los sistemas.',
+      'Triaje de amenazas por correo en un equipo de seguridad de dos personas, sin infraestructura de la Asamblea: dominio del remitente, cabeceras y enlaces.',
+      'Capacitaciones de “higiene digital” para los ~10 funcionarios del despacho: phishing, spoofing y ataques USB/HID, con demo en vivo de un Digispark.',
+    ],
+    exp_stats_h: 'Piloto de PyThreatIntel en el despacho',
+    exp_stats: [
+      ['60+', 'correos sospechosos revisados por mes'],
+      ['73', 'intentos de phishing confirmados'],
+      ['0', 'credenciales comprometidas'],
     ],
     exp_earlier_h: 'Antes',
     exp_earlier: [
@@ -236,7 +248,7 @@ export const UI = {
     ],
     // certificaciones
     cert_h2: 'Experiencia y certificaciones.',
-    cert_h2b: 'Lo que hago hoy y lo que viene.',
+    cert_h2b: 'Hoy y lo que viene.',
     cert_p: 'Certificaciones en el orden del plan: fundamentos de SOC, redes y Security+, luego seguridad en la nube. Cada una se vuelve un proyecto aquí.',
     cert_status: { progress: 'En curso', planned: 'Planificada', done: 'Completada' },
     badge_role: 'Ciberseguridad · AppSec · SOC',
@@ -345,13 +357,19 @@ export const UI = {
     sob_link: 'See the LinkedIn profile',
     // experience (same titles and dates as LinkedIn)
     exp_label: 'Experience',
-    exp_org: 'Legislative Assembly of Goiás (ALEGO), Parliamentary Office',
+    exp_org: 'Legislative Assembly of Goiás (ALEGO), office of a state representative',
     exp_role: 'Preventive Cybersecurity',
     exp_dates: 'Jul 2026 – present',
     exp_place: 'Goiânia, Brazil',
     exp_points: [
-      'E-mail threat triage in a two-person security team: sender domains, headers and embedded links.',
-      'Security awareness guidance for the office staff on phishing, password hygiene and safe use of internal systems.',
+      'E-mail threat triage in a two-person security team, without the Assembly’s security infrastructure: sender domains, headers and embedded links.',
+      '“Digital hygiene” training for the office’s ~10 staff: phishing, spoofing and USB/HID attacks, with a live Digispark demo.',
+    ],
+    exp_stats_h: 'PyThreatIntel pilot in the office',
+    exp_stats: [
+      ['60+', 'suspicious e-mails reviewed per month'],
+      ['73', 'phishing attempts confirmed'],
+      ['0', 'credentials compromised'],
     ],
     exp_earlier_h: 'Earlier',
     exp_earlier: [
@@ -361,7 +379,7 @@ export const UI = {
     ],
     // certifications
     cert_h2: 'Experience and certifications.',
-    cert_h2b: 'What I do today and what comes next.',
+    cert_h2b: 'Today and next.',
     cert_p: 'Certifications in the order of the plan: SOC fundamentals, networking and Security+, then cloud security. Each one becomes a project here.',
     cert_status: { progress: 'In progress', planned: 'Planned', done: 'Completed' },
     badge_role: 'Cybersecurity · AppSec · SOC',
