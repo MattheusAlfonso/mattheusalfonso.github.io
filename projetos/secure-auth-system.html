@@ -12,9 +12,10 @@
 <title>Secure Authentication System: Como um login resiste a força bruta, sequestro de sessão e CSRF?</title>
 <meta name="description" content="Fluxo login → painel restrito → logout construído para mostrar os controles por trás de uma autenticação segura: hash de senha, sessão endurecida, controle de acesso centralizado, proteção contra força bruta e defesa contra CSRF.">
 <link rel="canonical" href="https://mattheusalfonso.github.io/projetos/secure-auth-system.html">
+<link rel="alternate" hreflang="en" href="https://mattheusalfonso.github.io/projetos/secure-auth-system-en.html">
 <link rel="alternate" hreflang="pt-BR" href="https://mattheusalfonso.github.io/projetos/secure-auth-system.html">
 <link rel="alternate" hreflang="es" href="https://mattheusalfonso.github.io/projetos/secure-auth-system-es.html">
-<link rel="alternate" hreflang="en" href="https://mattheusalfonso.github.io/projetos/secure-auth-system-en.html">
+<link rel="alternate" hreflang="x-default" href="https://mattheusalfonso.github.io/projetos/secure-auth-system-en.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mattheusalfonso.github.io/projetos/secure-auth-system.html">
 <meta property="og:title" content="Secure Authentication System: Como um login resiste a força bruta, sequestro de sessão e CSRF?">
@@ -51,11 +52,11 @@
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Pular para o conteúdo</a>
-    <a class="nav__logo" href="../index.html#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Matheus Alfonso</a>
+    <a class="nav__logo" href="../pt.html#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Matheus Alfonso</a>
     <nav class="nav__links" aria-label="Principal">
-      <div class="nav__item"><a class="nav__link" href="../index.html#triagem">Triagem</a></div>
+      <div class="nav__item"><a class="nav__link" href="../pt.html#triagem">Triagem</a></div>
       <div class="nav__item">
-        <a class="nav__link" href="../index.html#projetos">Projetos <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="nav__link" href="../pt.html#projetos">Projetos <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu">
           <div class="wrap grid">
             <a class="menu-card span-3" href="../projetos/pythreatintel.html">
@@ -81,12 +82,13 @@
           </div>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="../index.html#metodo">Método</a></div>
-      <div class="nav__item"><a class="nav__link" href="../index.html#sobre">Sobre</a></div>
-      <div class="nav__item"><a class="nav__link" href="../index.html#ferramentas">Ferramentas</a></div>
+      <div class="nav__item"><a class="nav__link" href="../pt.html#metodo">Método</a></div>
+      <div class="nav__item"><a class="nav__link" href="../pt.html#sobre">Sobre</a></div>
+      <div class="nav__item"><a class="nav__link" href="../pt.html#certificacoes">Experiência</a></div>
+      <div class="nav__item"><a class="nav__link" href="../pt.html#ferramentas">Ferramentas</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="nav__link nav__lang" href="secure-auth-system-es.html" hreflang="es" lang="es">ES</a><a class="nav__link nav__lang" href="secure-auth-system-en.html" hreflang="en" lang="en">EN</a>
+      <a class="nav__link nav__lang" href="secure-auth-system-en.html" hreflang="en" lang="en">EN</a><a class="nav__link nav__lang" href="secure-auth-system-es.html" hreflang="es" lang="es">ES</a>
       <a class="btn btn--primary" href="../cv-pt.pdf" download="CV-Matheus-Alfonso-PT.pdf">Baixar currículo</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
@@ -98,7 +100,7 @@
 <main id="top">
   <section class="section proj-hero" aria-labelledby="hero-h">
     <div class="wrap">
-      <a class="proj-back" href="../index.html#projetos">← Voltar aos projetos</a>
+      <a class="proj-back" href="../pt.html#projetos">← Voltar aos projetos</a>
       <p class="t-label muted">AppSec · PHP</p>
       <h1 id="hero-h">Secure Authentication System</h1>
       <div class="grid grid--top proj-hero__row">
@@ -122,6 +124,8 @@
           <article class="card proj-block"><h3>Decisões de segurança</h3><p>O contador de tentativas fica no servidor, não na sessão: senão bastaria apagar o cookie para tentar de novo. O <code>password_verify()</code> roda até para usuário inexistente, para o tempo de resposta não revelar quais usuários existem. O painel mostra só uma impressão digital SHA-256 da sessão, nunca o ID real.</p></article>
           <article class="card proj-block"><h3>Testes de defesa</h3><p>Abrir <code>/dashboard.php</code> sem login redireciona. 5 senhas erradas bloqueiam por 15 minutos, mesmo apagando os cookies. Logout por GET retorna 405 e login sem token CSRF retorna 403.</p></article>
       </div>
+      <h3 class="proj-sub">Resultados</h3>
+      <ul class="stats stats--proj"><li class="stat"><span class="stat__v">4/4</span><span class="stat__l">ataques testados barrados: acesso sem login, força bruta, logout por GET, login sem CSRF</span></li><li class="stat"><span class="stat__v">15 min</span><span class="stat__l">de bloqueio após 5 senhas erradas, mesmo apagando os cookies</span></li></ul>
       <h3 class="proj-sub">Destaques</h3>
       <ul class="pills pills--accent"><li>bcrypt custo 12</li><li>5 tentativas → 15 min</li><li>Defesa contra Session Fixation</li><li>OWASP A01 · A07</li><li>CSRF em login e logout</li></ul>
     </div>
@@ -135,7 +139,7 @@
 cd secure-auth-system
 php -S localhost:8000</code></pre>
       <div class="proj-nav">
-        <a class="proj-back" href="../index.html#projetos">← Voltar aos projetos</a>
+        <a class="proj-back" href="../pt.html#projetos">← Voltar aos projetos</a>
         <a class="proj-next" href="email-header-analyzer.html"><span class="muted">Próximo projeto</span><strong>Email Header &amp; Phishing Analyzer <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></strong></a>
       </div>
     </div>
@@ -154,17 +158,17 @@ php -S localhost:8000</code></pre>
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="../index.html#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Matheus Alfonso</a>
+          <a class="nav__logo" href="../pt.html#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Matheus Alfonso</a>
           <p class="footer__lede">Cibersegurança, triagem de phishing e AppSec.</p>
         </div>
         <div class="span-2 footer__col"><h3>Projetos</h3><ul><li><a href="../projetos/pythreatintel.html">PyThreatIntel</a></li><li><a href="../projetos/secure-auth-system.html">Secure Authentication System</a></li><li><a href="../projetos/email-header-analyzer.html">Email Header &amp; Phishing Analyzer</a></li><li><a href="../projetos/input-validation-security.html">Input Validation &amp; XSS Mitigation</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Nesta página</h3><ul>
-          <li><a href="../index.html#triagem">Triagem</a></li><li><a href="../index.html#metodo">Método</a></li>
-          <li><a href="../index.html#sobre">Sobre</a></li><li><a href="../index.html#ferramentas">Ferramentas</a></li></ul></div>
+          <li><a href="../pt.html#triagem">Triagem</a></li><li><a href="../pt.html#metodo">Método</a></li>
+          <li><a href="../pt.html#sobre">Sobre</a></li><li><a href="../pt.html#certificacoes">Experiência</a></li><li><a href="../pt.html#ferramentas">Ferramentas</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Contato</h3><ul>
           <li><a href="https://www.linkedin.com/in/mattheusalfonso" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://github.com/MattheusAlfonso" target="_blank" rel="noopener noreferrer">GitHub</a></li>
           <li><a href="https://wa.me/5562920038598?text=Ol%C3%A1%20Matheus,%20vi%20seu%20portf%C3%B3lio%20de%20Ciberseguran%C3%A7a%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="mailto:ederson.alfonso@icloud.com">E-mail</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Idioma</h3><ul><li><a href="secure-auth-system.html" aria-current="true">Português</a></li><li><a href="secure-auth-system-es.html" hreflang="es" lang="es">Español</a></li><li><a href="secure-auth-system-en.html" hreflang="en" lang="en">English</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Idioma</h3><ul><li><a href="secure-auth-system-en.html" hreflang="en" lang="en">English</a></li><li><a href="secure-auth-system.html" aria-current="true">Português</a></li><li><a href="secure-auth-system-es.html" hreflang="es" lang="es">Español</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Matheus Alfonso</span>

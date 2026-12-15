@@ -12,9 +12,10 @@
 <title>Email Header &amp; Phishing Analyzer: O que os cabeçalhos de um e-mail revelam sobre quem realmente o enviou?</title>
 <meta name="description" content="Ferramenta web de triagem: você cola os cabeçalhos brutos de um e-mail suspeito e recebe os indicadores do remetente, os resultados de SPF/DKIM/DMARC, a checagem de alinhamento de domínios e um score de risco de 0 a 100 com a explicação de cada ponto.">
 <link rel="canonical" href="https://mattheusalfonso.github.io/projetos/email-header-analyzer.html">
+<link rel="alternate" hreflang="en" href="https://mattheusalfonso.github.io/projetos/email-header-analyzer-en.html">
 <link rel="alternate" hreflang="pt-BR" href="https://mattheusalfonso.github.io/projetos/email-header-analyzer.html">
 <link rel="alternate" hreflang="es" href="https://mattheusalfonso.github.io/projetos/email-header-analyzer-es.html">
-<link rel="alternate" hreflang="en" href="https://mattheusalfonso.github.io/projetos/email-header-analyzer-en.html">
+<link rel="alternate" hreflang="x-default" href="https://mattheusalfonso.github.io/projetos/email-header-analyzer-en.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mattheusalfonso.github.io/projetos/email-header-analyzer.html">
 <meta property="og:title" content="Email Header &amp; Phishing Analyzer: O que os cabeçalhos de um e-mail revelam sobre quem realmente o enviou?">
@@ -51,11 +52,11 @@
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Pular para o conteúdo</a>
-    <a class="nav__logo" href="../index.html#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Matheus Alfonso</a>
+    <a class="nav__logo" href="../pt.html#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Matheus Alfonso</a>
     <nav class="nav__links" aria-label="Principal">
-      <div class="nav__item"><a class="nav__link" href="../index.html#triagem">Triagem</a></div>
+      <div class="nav__item"><a class="nav__link" href="../pt.html#triagem">Triagem</a></div>
       <div class="nav__item">
-        <a class="nav__link" href="../index.html#projetos">Projetos <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="nav__link" href="../pt.html#projetos">Projetos <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu">
           <div class="wrap grid">
             <a class="menu-card span-3" href="../projetos/pythreatintel.html">
@@ -81,12 +82,13 @@
           </div>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="../index.html#metodo">Método</a></div>
-      <div class="nav__item"><a class="nav__link" href="../index.html#sobre">Sobre</a></div>
-      <div class="nav__item"><a class="nav__link" href="../index.html#ferramentas">Ferramentas</a></div>
+      <div class="nav__item"><a class="nav__link" href="../pt.html#metodo">Método</a></div>
+      <div class="nav__item"><a class="nav__link" href="../pt.html#sobre">Sobre</a></div>
+      <div class="nav__item"><a class="nav__link" href="../pt.html#certificacoes">Experiência</a></div>
+      <div class="nav__item"><a class="nav__link" href="../pt.html#ferramentas">Ferramentas</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="nav__link nav__lang" href="email-header-analyzer-es.html" hreflang="es" lang="es">ES</a><a class="nav__link nav__lang" href="email-header-analyzer-en.html" hreflang="en" lang="en">EN</a>
+      <a class="nav__link nav__lang" href="email-header-analyzer-en.html" hreflang="en" lang="en">EN</a><a class="nav__link nav__lang" href="email-header-analyzer-es.html" hreflang="es" lang="es">ES</a>
       <a class="btn btn--primary" href="../cv-pt.pdf" download="CV-Matheus-Alfonso-PT.pdf">Baixar currículo</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
@@ -98,7 +100,7 @@
 <main id="top">
   <section class="section proj-hero" aria-labelledby="hero-h">
     <div class="wrap">
-      <a class="proj-back" href="../index.html#projetos">← Voltar aos projetos</a>
+      <a class="proj-back" href="../pt.html#projetos">← Voltar aos projetos</a>
       <p class="t-label muted">Phishing triage · PHP</p>
       <h1 id="hero-h">Email Header &amp; Phishing Analyzer</h1>
       <div class="grid grid--top proj-hero__row">
@@ -122,6 +124,8 @@
           <article class="card proj-block"><h3>Decisões de parsing</h3><p>Os cabeçalhos são buscados no início da linha (<code>^From:</code>), para <code>X-Original-From</code> não ser confundido com <code>From</code>. Cabeçalhos dobrados são desdobrados conforme a RFC 5322. O texto é analisado cru e escapado só na saída.</p></article>
           <article class="card proj-block"><h3>Segurança da própria ferramenta</h3><p>Ela processa texto controlado pelo atacante, então também é endurecida: toda saída é codificada em HTML, a entrada é limitada a 64 KB e uma Content-Security-Policy estrita bloqueia qualquer script.</p></article>
       </div>
+      <h3 class="proj-sub">Resultados</h3>
+      <ul class="stats stats--proj"><li class="stat"><span class="stat__v">5</span><span class="stat__l">indicadores com peso no score, cada um explicado</span></li><li class="stat"><span class="stat__v">64 KB</span><span class="stat__l">limite de entrada contra abuso</span></li></ul>
       <h3 class="proj-sub">Destaques</h3>
       <ul class="pills pills--accent"><li>Score 0–100 explicado</li><li>SPF · DKIM · DMARC</li><li>Detecção de BEC</li><li>RFC 5322</li><li>Entrada limitada a 64 KB</li></ul>
     </div>
@@ -135,7 +139,7 @@
 cd email-header-analyzer
 php -S localhost:8000</code></pre>
       <div class="proj-nav">
-        <a class="proj-back" href="../index.html#projetos">← Voltar aos projetos</a>
+        <a class="proj-back" href="../pt.html#projetos">← Voltar aos projetos</a>
         <a class="proj-next" href="input-validation-security.html"><span class="muted">Próximo projeto</span><strong>Input Validation &amp; XSS Mitigation <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></strong></a>
       </div>
     </div>
@@ -154,17 +158,17 @@ php -S localhost:8000</code></pre>
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="../index.html#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Matheus Alfonso</a>
+          <a class="nav__logo" href="../pt.html#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Matheus Alfonso</a>
           <p class="footer__lede">Cibersegurança, triagem de phishing e AppSec.</p>
         </div>
         <div class="span-2 footer__col"><h3>Projetos</h3><ul><li><a href="../projetos/pythreatintel.html">PyThreatIntel</a></li><li><a href="../projetos/secure-auth-system.html">Secure Authentication System</a></li><li><a href="../projetos/email-header-analyzer.html">Email Header &amp; Phishing Analyzer</a></li><li><a href="../projetos/input-validation-security.html">Input Validation &amp; XSS Mitigation</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Nesta página</h3><ul>
-          <li><a href="../index.html#triagem">Triagem</a></li><li><a href="../index.html#metodo">Método</a></li>
-          <li><a href="../index.html#sobre">Sobre</a></li><li><a href="../index.html#ferramentas">Ferramentas</a></li></ul></div>
+          <li><a href="../pt.html#triagem">Triagem</a></li><li><a href="../pt.html#metodo">Método</a></li>
+          <li><a href="../pt.html#sobre">Sobre</a></li><li><a href="../pt.html#certificacoes">Experiência</a></li><li><a href="../pt.html#ferramentas">Ferramentas</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Contato</h3><ul>
           <li><a href="https://www.linkedin.com/in/mattheusalfonso" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://github.com/MattheusAlfonso" target="_blank" rel="noopener noreferrer">GitHub</a></li>
           <li><a href="https://wa.me/5562920038598?text=Ol%C3%A1%20Matheus,%20vi%20seu%20portf%C3%B3lio%20de%20Ciberseguran%C3%A7a%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="mailto:ederson.alfonso@icloud.com">E-mail</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Idioma</h3><ul><li><a href="email-header-analyzer.html" aria-current="true">Português</a></li><li><a href="email-header-analyzer-es.html" hreflang="es" lang="es">Español</a></li><li><a href="email-header-analyzer-en.html" hreflang="en" lang="en">English</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Idioma</h3><ul><li><a href="email-header-analyzer-en.html" hreflang="en" lang="en">English</a></li><li><a href="email-header-analyzer.html" aria-current="true">Português</a></li><li><a href="email-header-analyzer-es.html" hreflang="es" lang="es">Español</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Matheus Alfonso</span>

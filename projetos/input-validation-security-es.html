@@ -12,9 +12,10 @@
 <title>Input Validation &amp; XSS Mitigation: ¿Por qué escapar la entrada no basta para impedir XSS?</title>
 <meta name="description" content="Pequeña aplicación web que muestra los dos hábitos que frenan la mayoría de las fallas de inyección: validar la entrada contra una allowlist y codificar la salida según el contexto en que se muestra.">
 <link rel="canonical" href="https://mattheusalfonso.github.io/projetos/input-validation-security-es.html">
+<link rel="alternate" hreflang="en" href="https://mattheusalfonso.github.io/projetos/input-validation-security-en.html">
 <link rel="alternate" hreflang="pt-BR" href="https://mattheusalfonso.github.io/projetos/input-validation-security.html">
 <link rel="alternate" hreflang="es" href="https://mattheusalfonso.github.io/projetos/input-validation-security-es.html">
-<link rel="alternate" hreflang="en" href="https://mattheusalfonso.github.io/projetos/input-validation-security-en.html">
+<link rel="alternate" hreflang="x-default" href="https://mattheusalfonso.github.io/projetos/input-validation-security-en.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mattheusalfonso.github.io/projetos/input-validation-security-es.html">
 <meta property="og:title" content="Input Validation &amp; XSS Mitigation: ¿Por qué escapar la entrada no basta para impedir XSS?">
@@ -83,10 +84,11 @@
       </div>
       <div class="nav__item"><a class="nav__link" href="../es.html#metodo">Método</a></div>
       <div class="nav__item"><a class="nav__link" href="../es.html#sobre">Perfil</a></div>
+      <div class="nav__item"><a class="nav__link" href="../es.html#certificacoes">Experiencia</a></div>
       <div class="nav__item"><a class="nav__link" href="../es.html#ferramentas">Herramientas</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="nav__link nav__lang" href="input-validation-security.html" hreflang="pt-BR" lang="pt-BR">PT</a><a class="nav__link nav__lang" href="input-validation-security-en.html" hreflang="en" lang="en">EN</a>
+      <a class="nav__link nav__lang" href="input-validation-security-en.html" hreflang="en" lang="en">EN</a><a class="nav__link nav__lang" href="input-validation-security.html" hreflang="pt-BR" lang="pt-BR">PT</a>
       <a class="btn btn--primary" href="../cv-es.pdf" download="CV-Matheus-Alfonso-ES.pdf">Descargar currículum</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
@@ -122,6 +124,8 @@
           <article class="card proj-block"><h3>Capas de defensa</h3><p>Allowlist con regex y <code>FILTER_VALIDATE_EMAIL</code>, URLs aceptadas solo con esquema http/https (<code>javascript:</code> y <code>data:</code> se bloquean), token CSRF comparado con <code>hash_equals()</code> y una CSP sin scripts inline como segunda capa.</p></article>
           <article class="card proj-block"><h3>Lo que aprendí</h3><p>Escapar no es validar: <code>htmlspecialchars()</code> hace que el dato sea seguro para HTML, no seguro en general. Las allowlists son más fuertes que las blocklists. Y la CSP frena el ataque incluso si se escapa un error de codificación.</p></article>
       </div>
+      <h3 class="proj-sub">Resultados</h3>
+      <ul class="stats stats--proj"><li class="stat"><span class="stat__v">3</span><span class="stat__l">campos defendidos por allowlist</span></li><li class="stat"><span class="stat__v">2</span><span class="stat__l">esquemas de URL bloqueados: javascript: y data:</span></li></ul>
       <h3 class="proj-sub">Destacados</h3>
       <ul class="pills pills--accent"><li>OWASP A03 · Injection</li><li>Allowlist</li><li>Output encoding</li><li>Token CSRF</li><li>CSP sin inline</li></ul>
     </div>
@@ -160,11 +164,11 @@ php -S localhost:8000</code></pre>
         <div class="span-2 footer__col"><h3>Proyectos</h3><ul><li><a href="../projetos/pythreatintel-es.html">PyThreatIntel</a></li><li><a href="../projetos/secure-auth-system-es.html">Secure Authentication System</a></li><li><a href="../projetos/email-header-analyzer-es.html">Email Header &amp; Phishing Analyzer</a></li><li><a href="../projetos/input-validation-security-es.html">Input Validation &amp; XSS Mitigation</a></li></ul></div>
         <div class="span-2 footer__col"><h3>En esta página</h3><ul>
           <li><a href="../es.html#triagem">Triaje</a></li><li><a href="../es.html#metodo">Método</a></li>
-          <li><a href="../es.html#sobre">Perfil</a></li><li><a href="../es.html#ferramentas">Herramientas</a></li></ul></div>
+          <li><a href="../es.html#sobre">Perfil</a></li><li><a href="../es.html#certificacoes">Experiencia</a></li><li><a href="../es.html#ferramentas">Herramientas</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Contacto</h3><ul>
           <li><a href="https://www.linkedin.com/in/mattheusalfonso" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://github.com/MattheusAlfonso" target="_blank" rel="noopener noreferrer">GitHub</a></li>
           <li><a href="https://wa.me/5562920038598?text=Hola%20Matheus,%20vi%20tu%20portafolio%20de%20Ciberseguridad%20y%20me%20gustar%C3%ADa%20conversar." target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="mailto:ederson.alfonso@icloud.com">Correo</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Idioma</h3><ul><li><a href="input-validation-security.html" hreflang="pt-BR" lang="pt-BR">Português</a></li><li><a href="input-validation-security-es.html" aria-current="true">Español</a></li><li><a href="input-validation-security-en.html" hreflang="en" lang="en">English</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Idioma</h3><ul><li><a href="input-validation-security-en.html" hreflang="en" lang="en">English</a></li><li><a href="input-validation-security.html" hreflang="pt-BR" lang="pt-BR">Português</a></li><li><a href="input-validation-security-es.html" aria-current="true">Español</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Matheus Alfonso</span>

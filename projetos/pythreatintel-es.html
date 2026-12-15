@@ -12,9 +12,10 @@
 <title>PyThreatIntel: ¿Este correo es phishing? ¿Y se puede probar?</title>
 <meta name="description" content="Herramienta de línea de comandos que lee un archivo .eml y entrega una evaluación de amenaza: autenticación del remitente, señales de spoofing, IoCs extraídos y reputación de la IP de origen en VirusTotal. Hecha como proyecto de SOC / blue team para triaje de phishing.">
 <link rel="canonical" href="https://mattheusalfonso.github.io/projetos/pythreatintel-es.html">
+<link rel="alternate" hreflang="en" href="https://mattheusalfonso.github.io/projetos/pythreatintel-en.html">
 <link rel="alternate" hreflang="pt-BR" href="https://mattheusalfonso.github.io/projetos/pythreatintel.html">
 <link rel="alternate" hreflang="es" href="https://mattheusalfonso.github.io/projetos/pythreatintel-es.html">
-<link rel="alternate" hreflang="en" href="https://mattheusalfonso.github.io/projetos/pythreatintel-en.html">
+<link rel="alternate" hreflang="x-default" href="https://mattheusalfonso.github.io/projetos/pythreatintel-en.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mattheusalfonso.github.io/projetos/pythreatintel-es.html">
 <meta property="og:title" content="PyThreatIntel: ¿Este correo es phishing? ¿Y se puede probar?">
@@ -83,10 +84,11 @@
       </div>
       <div class="nav__item"><a class="nav__link" href="../es.html#metodo">Método</a></div>
       <div class="nav__item"><a class="nav__link" href="../es.html#sobre">Perfil</a></div>
+      <div class="nav__item"><a class="nav__link" href="../es.html#certificacoes">Experiencia</a></div>
       <div class="nav__item"><a class="nav__link" href="../es.html#ferramentas">Herramientas</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="nav__link nav__lang" href="pythreatintel.html" hreflang="pt-BR" lang="pt-BR">PT</a><a class="nav__link nav__lang" href="pythreatintel-en.html" hreflang="en" lang="en">EN</a>
+      <a class="nav__link nav__lang" href="pythreatintel-en.html" hreflang="en" lang="en">EN</a><a class="nav__link nav__lang" href="pythreatintel.html" hreflang="pt-BR" lang="pt-BR">PT</a>
       <a class="btn btn--primary" href="../cv-es.pdf" download="CV-Matheus-Alfonso-ES.pdf">Descargar currículum</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
@@ -122,6 +124,8 @@
           <article class="card proj-block"><h3>Decisiones de seguridad</h3><p>Solo se confía en el <code>Authentication-Results</code> superior, porque es el que agregó tu propio servidor. El dominio real se extrae de la dirección, no del nombre visible, lo que neutraliza el truco <code>&quot;support@bank.com&quot; &lt;attacker@evil.com&gt;</code>. La clave de VirusTotal viene de una variable de entorno, nunca de la línea de comandos.</p></article>
           <article class="card proj-block"><h3>Limitaciones conocidas</h3><p>Los remitentes de correo masivo (Mailchimp, SendGrid) generan falsos positivos de Return-Path. Solo la IP de origen se consulta en VirusTotal; las URLs y los hashes todavía no. El soporte para IPv6 está en el roadmap.</p></article>
       </div>
+      <h3 class="proj-sub">Resultados</h3>
+      <ul class="stats stats--proj"><li class="stat"><span class="stat__v">95/100</span><span class="stat__l">puntaje del correo de phishing de ejemplo</span></li><li class="stat"><span class="stat__v">0/100</span><span class="stat__l">puntaje del correo legítimo de ejemplo</span></li></ul>
       <h3 class="proj-sub">Destacados</h3>
       <ul class="pills pills--accent"><li>Puntaje de riesgo 0–100</li><li>SPF · DKIM · DMARC</li><li>IoCs: URLs + SHA256</li><li>Salida JSON para SIEM</li><li>Anti-spoofing del nombre visible</li></ul>
     </div>
@@ -165,11 +169,11 @@ python3 analyzer.py samples/phishing_sample.eml --json</code></pre>
         <div class="span-2 footer__col"><h3>Proyectos</h3><ul><li><a href="../projetos/pythreatintel-es.html">PyThreatIntel</a></li><li><a href="../projetos/secure-auth-system-es.html">Secure Authentication System</a></li><li><a href="../projetos/email-header-analyzer-es.html">Email Header &amp; Phishing Analyzer</a></li><li><a href="../projetos/input-validation-security-es.html">Input Validation &amp; XSS Mitigation</a></li></ul></div>
         <div class="span-2 footer__col"><h3>En esta página</h3><ul>
           <li><a href="../es.html#triagem">Triaje</a></li><li><a href="../es.html#metodo">Método</a></li>
-          <li><a href="../es.html#sobre">Perfil</a></li><li><a href="../es.html#ferramentas">Herramientas</a></li></ul></div>
+          <li><a href="../es.html#sobre">Perfil</a></li><li><a href="../es.html#certificacoes">Experiencia</a></li><li><a href="../es.html#ferramentas">Herramientas</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Contacto</h3><ul>
           <li><a href="https://www.linkedin.com/in/mattheusalfonso" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://github.com/MattheusAlfonso" target="_blank" rel="noopener noreferrer">GitHub</a></li>
           <li><a href="https://wa.me/5562920038598?text=Hola%20Matheus,%20vi%20tu%20portafolio%20de%20Ciberseguridad%20y%20me%20gustar%C3%ADa%20conversar." target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="mailto:ederson.alfonso@icloud.com">Correo</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Idioma</h3><ul><li><a href="pythreatintel.html" hreflang="pt-BR" lang="pt-BR">Português</a></li><li><a href="pythreatintel-es.html" aria-current="true">Español</a></li><li><a href="pythreatintel-en.html" hreflang="en" lang="en">English</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Idioma</h3><ul><li><a href="pythreatintel-en.html" hreflang="en" lang="en">English</a></li><li><a href="pythreatintel.html" hreflang="pt-BR" lang="pt-BR">Português</a></li><li><a href="pythreatintel-es.html" aria-current="true">Español</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Matheus Alfonso</span>
